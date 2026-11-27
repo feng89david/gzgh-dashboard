@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广州工会积分面板</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1f2d3d; --sub:#7a8aa0;
+    --line:#e6ecf2; --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+    --gray:#94a3b8; --amber:#d97706; --shadow:0 2px 10px rgba(31,45,61,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+  .metric .label{color:var(--sub);font-size:13px;margin-bottom:8px}
+  .metric .value{font-size:28px;font-weight:700}
+  .metric .value small{font-size:13px;color:var(--sub);font-weight:400;margin-left:4px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+  .row:last-child{border-bottom:none}
+  .step-name{font-size:14px}
+  .step-msg{color:var(--sub);font-size:12px;margin-top:2px}
+  .badge{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:#e8f7ee;color:var(--green)}
+  .badge.done{background:#eef2f7;color:var(--gray)}
+  .badge.fail{background:#fdeaea;color:var(--red)}
+  .token-box{margin-top:6px;font-size:13px}
+  .token-box .exp{color:var(--amber);font-weight:600}
+  .chart-card{margin-top:16px}
+  .chart-card h2{font-size:15px;margin-bottom:12px}
+  .hint{color:var(--sub);font-size:12px;margin-top:10px}
+  .bar-chart{display:flex;align-items:flex-end;gap:14px;height:180px;margin-top:10px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bar .col{width:60%;background:var(--blue);border-radius:8px 8px 0 0;min-height:4px;position:relative}
+  .bar .col.zero{background:#cbd5e1}
+  .bar .bv{font-size:12px;font-weight:600}
+  .bar .bd{font-size:11px;color:var(--sub)}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>广州工会积分面板</h1>
+  <div class="sub" id="updated">GitHub Pages · 读取 dashboard-data.json</div>
+
+  <div class="grid">
+    <div class="card metric">
+      <div class="label">今日获得积分</div>
+      <div class="value" id="todayTotal">--<small>分</small></div>
+    </div>
+    <div class="card metric">
+      <div class="label">任务完成数</div>
+      <div class="value" id="doneCount">--<small>项</small></div>
+    </div>
+    <div class="card metric">
+      <div class="label">最近运行时间</div>
+      <div class="value" id="runTime" style="font-size:18px">--</div>
+    </div>
+  </div>
+
+  <div class="card" id="stepList"></div>
+
+  <div class="card chart-card">
+    <h2>近 7 日积分趋势</h2>
+    <div class="bar-chart" id="chart"></div>
+    <div class="hint">每日任务完成后，当日记录会自动写入 records.json，刷新本页面即可看到最新数据。</div>
+  </div>
+
+  <div class="card token-box">
+    <div>Token 有效期：<span class="exp" id="tokenExp">--</span></div>
+    <div class="hint" id="tokenHint">过期后需打开广州工会小程序重新登录，替换 token.json 中的 accessToken。</div>
+  </div>
+</div>
+
+<script>
+async function load(){
+  let records = [];
+  let tokenExp = null;
+  try{
+    const r = await fetch('dashboard-data.json', {cache:'no-store'});
+    if(r.ok){
+      const d = await r.json();
+      records = d.records || [];
+      tokenExp = d.tokenExp;
+    }
+  }catch(e){}
+  records = Array.isArray(records) ? records : [];
+  const latest = records[records.length-1];
+
+  const list = document.getElementById('stepList');
+  list.innerHTML = '';
+  if(latest){
+    document.getElementById('todayTotal').innerHTML = latest.total + '<small>分</small>';
+    document.getElementById('runTime').textContent = latest.date + ' ' + latest.time;
+    const steps = Array.isArray(latest.steps) ? latest.steps : [];
+    const done = steps.filter(s => s.status === 'ok' || s.status === 'done').length;
+    document.getElementById('doneCount').innerHTML = done + '<small>/ ' + steps.length + ' 项</small>';
+    steps.forEach(s => {
+      const row = document.createElement('div'); row.className = 'row';
+      const left = document.createElement('div');
+      const name = document.createElement('div'); name.className = 'step-name'; name.textContent = s.name;
+      const msg = document.createElement('div'); msg.className = 'step-msg';
+      msg.textContent = (s.status === 'ok' && s.points > 0 ? '+' + s.points + ' 分 · ' : '') + (s.msg || '');
+      left.appendChild(name); left.appendChild(msg);
+      const badge = document.createElement('span'); badge.className = 'badge ' + s.status;
+      badge.textContent = s.status === 'ok' ? '完成' : s.status === 'done' ? '已做过' : '失败';
+      row.appendChild(left); row.appendChild(badge);
+      list.appendChild(row);
+    });
+  } else {
+    list.innerHTML = '<div class="row"><div class="step-msg">暂无运行记录，先运行 gzgh-tasks.js。</div></div>';
+  }
+
+  const recent = records.slice(-7);
+  const chart = document.getElementById('chart');
+  chart.innerHTML = '';
+  recent.forEach(rec=>{
+    const bar = document.createElement('div'); bar.className='bar';
+    const col = document.createElement('div');
+    col.className = 'col' + (rec.total===0?' zero':'');
+    col.style.height = Math.max(rec.total, 4) + 'px';
+    const bv = document.createElement('div'); bv.className='bv'; bv.textContent = '+'+rec.total;
+    const bd = document.createElement('div'); bd.className='bd'; bd.textContent = rec.date.slice(5);
+    bar.appendChild(col); bar.appendChild(bv); bar.appendChild(bd);
+    chart.appendChild(bar);
+  });
+
+  if(tokenExp){
+    document.getElementById('tokenExp').textContent = new Date(tokenExp*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+  }
+}
+load();
+</script>
+</body>
+</html>
