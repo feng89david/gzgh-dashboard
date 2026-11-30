@@ -75,8 +75,9 @@
   </div>
 
   <div class="card token-box">
-    <div>Token 有效期：<span class="exp" id="tokenExp">--</span></div>
-    <div class="hint" id="tokenHint">过期后需打开广州工会小程序重新登录，替换 token.json 中的 accessToken。</div>
+    <div>登录 Token 有效期：<span class="exp" id="tokenExp">--</span></div>
+    <div class="hint" id="appAuthHint" style="display:none">商城余额凭证有效期：<span id="appAuthExp">--</span></div>
+    <div class="hint" id="tokenHint">登录 Token 过期后需打开广州工会小程序重新登录，替换 token.json 中的 accessToken。</div>
   </div>
 </div>
 
@@ -84,12 +85,14 @@
 async function load(){
   let records = [];
   let tokenExp = null;
+  let appAuthExp = null;
   try{
     const r = await fetch('dashboard-data.json', {cache:'no-store'});
     if(r.ok){
       const d = await r.json();
       records = d.records || [];
       tokenExp = d.tokenExp;
+      appAuthExp = d.appAuthExp;
     }
   }catch(e){}
   records = Array.isArray(records) ? records : [];
@@ -137,6 +140,11 @@ async function load(){
 
   if(tokenExp){
     document.getElementById('tokenExp').textContent = new Date(tokenExp*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+  }
+  if(appAuthExp){
+    const ah = document.getElementById('appAuthHint');
+    ah.style.display = 'block';
+    document.getElementById('appAuthExp').textContent = new Date(appAuthExp*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
   }
 }
 load();
