@@ -15,7 +15,7 @@
   .wrap{max-width:960px;margin:0 auto}
   h1{font-size:22px;margin-bottom:4px}
   .sub{color:var(--sub);font-size:13px;margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
   .card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:18px}
   .metric .label{color:var(--sub);font-size:13px;margin-bottom:8px}
   .metric .value{font-size:28px;font-weight:700}
@@ -48,6 +48,10 @@
   <div class="sub" id="updated">GitHub Pages · 读取 dashboard-data.json</div>
 
   <div class="grid">
+    <div class="card metric">
+      <div class="label">当前积分余额</div>
+      <div class="value" id="balance">--<small>分</small></div>
+    </div>
     <div class="card metric">
       <div class="label">今日获得积分</div>
       <div class="value" id="todayTotal">--<small>分</small></div>
@@ -94,6 +98,8 @@ async function load(){
   const list = document.getElementById('stepList');
   list.innerHTML = '';
   if(latest){
+    const bal = latest.balance;
+    document.getElementById('balance').innerHTML = (bal == null ? '--' : bal) + '<small>分</small>';
     document.getElementById('todayTotal').innerHTML = latest.total + '<small>分</small>';
     document.getElementById('runTime').textContent = latest.date + ' ' + latest.time;
     const steps = Array.isArray(latest.steps) ? latest.steps : [];
