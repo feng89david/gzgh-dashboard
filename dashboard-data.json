@@ -202,7 +202,7 @@
       "date": "2026-11-30",
       "time": "00:04:19",
       "total": 28,
-      "balance": null,
+      "balance": 419,
       "needLogin": false,
       "steps": [
         {
@@ -302,7 +302,7 @@
     "date": "2026-11-30",
     "time": "00:04:19",
     "total": 28,
-    "balance": null,
+    "balance": 419,
     "needLogin": false,
     "steps": [
       {
@@ -397,6 +397,6 @@
       }
     ]
   },
-  "tokenExp": 1796401069,
-  "updatedAt": "2026-11-29T16:04:19.345Z"
+  "tokenExp": 1827534021,
+  "updatedAt": "2026-11-30T00:36:46.904Z"
 }
