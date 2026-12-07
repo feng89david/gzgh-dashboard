@@ -890,43 +890,142 @@
           "msg": "处理成功"
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "time": "10:21:40",
+      "total": 0,
+      "balance": 625,
+      "needLogin": false,
+      "steps": [
+        {
+          "name": "分享页面",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "分享页面",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "分享页面",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "每日登录",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "阅读一篇新闻资讯",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览会员活动",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览穗工学习",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览产业工人队伍建设改革",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "查看服务阵地",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "职工维权",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "悦读圆梦",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "穗工健康",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "穗工文化",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览积分中心",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "穗工商城",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        }
+      ]
     }
   ],
   "latest": {
-    "date": "2026-12-06",
-    "time": "10:17:42",
-    "total": 28,
-    "balance": 597,
+    "date": "2026-12-07",
+    "time": "10:21:40",
+    "total": 0,
+    "balance": 625,
     "needLogin": false,
     "steps": [
       {
         "name": "分享页面",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "分享页面",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "分享页面",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "每日登录",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "阅读一篇新闻资讯",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
@@ -938,60 +1037,60 @@
       {
         "name": "浏览穗工学习",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "浏览产业工人队伍建设改革",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "查看服务阵地",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "职工维权",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "悦读圆梦",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "穗工健康",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "穗工文化",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "浏览积分中心",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       },
       {
         "name": "穗工商城",
         "status": "ok",
-        "points": 2,
+        "points": 0,
         "msg": "处理成功"
       }
     ]
   },
   "tokenExp": 1796988230,
   "appAuthExp": 1827534021,
-  "updatedAt": "2026-12-06T02:17:42.768Z"
+  "updatedAt": "2026-12-07T02:21:40.100Z"
 }
