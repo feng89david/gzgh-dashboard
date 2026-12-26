@@ -2771,25 +2771,124 @@
           "msg": "处理成功"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "09:54:26",
+      "total": 4,
+      "balance": 1059,
+      "needLogin": false,
+      "steps": [
+        {
+          "name": "分享页面",
+          "status": "ok",
+          "points": 2,
+          "msg": "处理成功"
+        },
+        {
+          "name": "分享页面",
+          "status": "ok",
+          "points": 2,
+          "msg": "处理成功"
+        },
+        {
+          "name": "分享页面",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "每日登录",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "阅读一篇新闻资讯",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览会员活动",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览穗工学习",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览产业工人队伍建设改革",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "查看服务阵地",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "职工维权",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "悦读圆梦",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "穗工健康",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "穗工文化",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "浏览积分中心",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        },
+        {
+          "name": "穗工商城",
+          "status": "ok",
+          "points": 0,
+          "msg": "处理成功"
+        }
+      ]
     }
   ],
   "latest": {
-    "date": "2026-12-25",
-    "time": "09:55:21",
-    "total": 8,
-    "balance": 1033,
+    "date": "2026-12-26",
+    "time": "09:54:26",
+    "total": 4,
+    "balance": 1059,
     "needLogin": false,
     "steps": [
       {
         "name": "分享页面",
         "status": "ok",
-        "points": 4,
+        "points": 2,
         "msg": "处理成功"
       },
       {
         "name": "分享页面",
         "status": "ok",
-        "points": 4,
+        "points": 2,
         "msg": "处理成功"
       },
       {
@@ -2874,5 +2973,5 @@
   },
   "tokenExp": 1798555970,
   "appAuthExp": 1829487175,
-  "updatedAt": "2026-12-25T01:55:21.932Z"
+  "updatedAt": "2026-12-26T01:54:26.636Z"
 }
